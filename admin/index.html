@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Pastelaria do Sabor</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="logo">
+                    <i class="fas fa-utensils"></i>
+                    <span>Pastelaria</span><strong>do Sabor</strong>
+                </div>
+                <h1>Área Administrativa</h1>
+                <p>Faça login para gerenciar sua pastelaria</p>
+            </div>
+            
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="email">
+                        <i class="fas fa-envelope"></i> E-mail
+                    </label>
+                    <input type="email" id="email" placeholder="Seu e-mail" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i> Senha
+                    </label>
+                    <input type="password" id="password" placeholder="Sua senha" required>
+                </div>
+                
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" id="remember">
+                        <span>Lembrar de mim</span>
+                    </label>
+                    <a href="#" class="forgot-password">Esqueceu a senha?</a>
+                </div>
+                
+                <button type="submit" class="btn-login">
+                    <i class="fas fa-sign-in-alt"></i> Entrar
+                </button>
+                
+                <div class="error-message" id="errorMessage"></div>
+            </form>
+            
+            <div class="login-footer">
+                <p>© 2025 Pastelaria do Sabor. Todos os direitos reservados.</p>
+            </div>
+        </div>
+        
+        <div class="login-info">
+            <h2>Gerencie sua pastelaria</h2>
+            <ul>
+                <li><i class="fas fa-check"></i> Controle de produtos</li>
+                <li><i class="fas fa-check"></i> Gestão de preços</li>
+                <li><i class="fas fa-check"></i> Acompanhamento de pedidos</li>
+                <li><i class="fas fa-check"></i> Relatórios de vendas</li>
+                <li><i class="fas fa-check"></i> Controle de estoque</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="js/admin-auth.js"></script>
+</body>
+</html>

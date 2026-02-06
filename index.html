@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale-1.0">
+    <title>Pastelaria do Sabor - Os melhores pasteis de Manaus!</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <span>Pastelaria</span><strong>do Sabor</strong>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="active">Início</a>
+                <a href="#cardapio">Cardápio</a>
+                <a href="#promocoes">Promoções</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#contato">Contato</a>
+            </nav>
+            <div class="header-actions">
+                <button class="cart-btn" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <a href="#cardapio" class="btn-order">Pedir Agora</a>
+            </div>
+            <button class="mobile-menu" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay" id="mobileMenu" onclick="toggleMobileMenu()">
+        <div class="mobile-menu-content" onclick="event.stopPropagation()">
+            <button class="close-mobile" onclick="toggleMobileMenu()">
+                <i class="fas fa-times"></i>
+            </button>
+            <nav>
+                <a href="#home" onclick="toggleMobileMenu()">Início</a>
+                <a href="#cardapio" onclick="toggleMobileMenu()">Cardápio</a>
+                <a href="#promocoes" onclick="toggleMobileMenu()">Promoções</a>
+                <a href="#sobre" onclick="toggleMobileMenu()">Sobre</a>
+                <a href="#contato" onclick="toggleMobileMenu()">Contato</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <span class="badge">🔥 Mais Vendido em Manaus</span>
+                <h1>O melhor pastel<br>da cidade está aqui!</h1>
+                <p>Massa crocante, rechego suculento e sabores que vão conquistar seu paladar. Peça agora e receive em casa!</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <i class="fas fa-star"></i>
+                        <span>4.9</span>
+                        <small>Avaliação</small>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-box-open"></i>
+                        <span>50k+</span>
+                        <small>Pedidos</small>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-clock"></i>
+                        <span>30min</span>
+                        <small>Entrega</small>
+                    </div>
+                </div>
+                <div class="hero-buttons">
+                    <a href="#cardapio" class="btn-primary btn-lg">
+                        <i class="fas fa-shopping-bag"></i> Ver Cardápio
+                    </a>
+                    <a href="https://wa.me/559292844649" target="_blank" class="btn-whatsapp btn-lg">
+                        <i class="fab fa-whatsapp"></i> Pedir pelo WhatsApp
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="pastel-showcase">
+                    <div class="floating-pastel pastel-1">🥟</div>
+                    <div class="floating-pastel pastel-2">🥟</div>
+                    <div class="floating-pastel pastel-3">🥟</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories">
+        <div class="container">
+            <div class="category-scroll">
+                <button class="category-btn active" onclick="filterCategory('todos')">
+                    <i class="fas fa-th-large"></i> Todos
+                </button>
+                <button class="category-btn" onclick="filterCategory('tradicionais')">
+                    <i class="fas fa-star"></i> Tradicionais
+                </button>
+                <button class="category-btn" onclick="filterCategory('especiais')">
+                    <i class="fas fa-crown"></i> Especiais
+                </button>
+                <button class="category-btn" onclick="filterCategory('doces')">
+                    <i class="fas fa-heart"></i> Doces
+                </button>
+                <button class="category-btn" onclick="filterCategory('bebidas')">
+                    <i class="fas fa-glass-cheers"></i> Bebidas
+                </button>
+                <button class="category-btn" onclick="filterCategory('combos')">
+                    <i class="fas fa-box"></i> Combos
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="cardapio" class="menu-section">
+        <div class="container">
+            <h2 class="section-title">Nosso Cardápio</h2>
+            <p class="section-subtitle">Escolha seus pasteis favoritos</p>
+            
+            <div class="menu-grid" id="menuGrid">
+                <!-- Items serão inseridos via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Promotions -->
+    <section id="promocoes" class="promotions">
+        <div class="container">
+            <h2 class="section-title">Promoções da Semana</h2>
+            <p class="section-subtitle">Ofertas imperdíveis!</p>
+            
+            <div class="promo-grid">
+                <div class="promo-card">
+                    <div class="promo-badge">🔥 Mais Vendido</div>
+                    <div class="promo-content">
+                        <h3>Combo Família</h3>
+                        <p>6 pasteis grandes + 2 refrigerantes 2L</p>
+                        <div class="promo-price">
+                            <span class="old-price">R$ 89,90</span>
+                            <span class="new-price">R$ 69,90</span>
+                        </div>
+                        <button class="btn-add" onclick="addToCart({id: 101, name: 'Combo Família', price: 69.90, category: 'combos'})">
+                            <i class="fas fa-plus"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="promo-card featured">
+                    <div class="promo-badge">⭐ Economia</div>
+                    <div class="promo-content">
+                        <h3>Combo Casal</h3>
+                        <p>4 pasteis médios + 1 refrigerante 1L</p>
+                        <div class="promo-price">
+                            <span class="old-price">R$ 54,90</span>
+                            <span class="new-price">R$ 39,90</span>
+                        </div>
+                        <button class="btn-add" onclick="addToCart({id: 102, name: 'Combo Casal', price: 39.90, category: 'combos'})">
+                            <i class="fas fa-plus"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="promo-card">
+                    <div class="promo-badge">🆕 Novo</div>
+                    <div class="promo-content">
+                        <h3>Pastel do Chefe</h3>
+                        <p>Especialidade da casa com ingredientes premium</p>
+                        <div class="promo-price">
+                            <span class="old-price">R$ 28,90</span>
+                            <span class="new-price">R$ 22,90</span>
+                        </div>
+                        <button class="btn-add" onclick="addToCart({id: 103, name: 'Pastel do Chefe', price: 22.90, category: 'especiais'})">
+                            <i class="fas fa-plus"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="sobre" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <span class="badge">Desde 2010</span>
+                    <h2>Tradição e Sabor em Cada Mordida</h2>
+                    <p>A Pastelaria do Sabor nasceu com a missão de trazer o autêntico pastel mineiro para Manaus, com uma pitada de criatividade amazonense.</p>
+                    <p>Nossa massa é preparada diariamente com ingredientes selecionados, e nossos rechegos são feitos com produtos frescos e de qualidade.</p>
+                    <div class="about-features">
+                        <div class="feature">
+                            <i class="fas fa-leaf"></i>
+                            <span>Ingredientes Frescos</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-heart"></i>
+                            <span>Feito com Amor</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-truck"></i>
+                            <span>Entrega Rápida</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-award"></i>
+                            <span>Qualidade Premium</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="image-placeholder">
+                        <i class="fas fa-store"></i>
+                        <span>Nossa Loja</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">O que dizem nossos clientes</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"O melhor pastel de Manaus! A massa é crocante e o recheio suculento. Super recomendo!"</p>
+                    <div class="author">
+                        <div class="avatar">MR</div>
+                        <div>
+                            <strong>Maria Rodrigues</strong>
+                            <span>Cliente fidelizado</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"Entrega sempre rápida e os pasteis chegam quentinhos. O combo família é excelente!"</p>
+                    <div class="author">
+                        <div class="avatar">JP</div>
+                        <div>
+                            <strong>João Pedro</strong>
+                            <span>Cliente há 2 anos</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p>"Sabores únicos! O pastel de cupim é espetacular. Já pedi várias vezes!"</p>
+                    <div class="author">
+                        <div class="avatar">AS</div>
+                        <div>
+                            <strong>Ana Silva</strong>
+                            <span>Cliente frequente</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contato" class="contact">
+        <div class="container">
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h2>Faça seu pedido!</h2>
+                    <p>Temos as melhores opções de pasteis da cidade. Peça agora mesmo!</p>
+                    
+                    <div class="contact-items">
+                        <div class="contact-item">
+                            <i class="fab fa-whatsapp"></i>
+                            <div>
+                                <strong>WhatsApp</strong>
+                                <p>(92) 98444-0649</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Localização</strong>
+                                <p>Avenida Constantino Nery, Manaus-AM</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong>Horário</strong>
+                                <p>Seg a Sex: 11h às 22h<br>Sáb e Dom: 11h às 23h</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-motorcycle"></i>
+                            <div>
+                                <strong>Taxa de Entrega</strong>
+                                <p>R$ 5,00 (bairros próximos)<br>Grátis acima de R$ 50,00</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-form-wrapper">
+                    <form id="orderForm" onsubmit="sendOrder(event)">
+                        <h3>Ou faça seu pedido aqui</h3>
+                        <div class="form-group">
+                            <label for="name">Nome</label>
+                            <input type="text" id="name" placeholder="Seu nome" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Telefone</label>
+                            <input type="tel" id="phone" placeholder="(92) 99999-9999" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Endereço</label>
+                            <textarea id="address" placeholder="Seu endereço completo" rows="2" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="notes">Observações</label>
+                            <textarea id="notes" placeholder="Alguma observação?" rows="2"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary btn-full">
+                            <i class="fab fa-whatsapp"></i> Enviar Pedido
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <i class="fas fa-utensils"></i>
+                        <span>Pastelaria</span><strong>do Sabor</strong>
+                    </div>
+                    <p>Os melhores pasteis de Manaus desde 2010!</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Links Rápidos</h4>
+                    <a href="#cardapio">Cardápio</a>
+                    <a href="#promocoes">Promoções</a>
+                    <a href="#sobre">Sobre Nós</a>
+                    <a href="#contato">Contato</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Atendimento</h4>
+                    <a href="#">FAQ</a>
+                    <a href="#">Política de Privacidade</a>
+                    <a href="#">Termos de Uso</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Pastelaria do Sabor. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> Seu Pedido</h3>
+            <button class="close-cart" onclick="toggleCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be inserted here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">R$ 0,00</span>
+            </div>
+            <button class="btn-checkout" onclick="checkout()">
+                <i class="fab fa-whatsapp"></i> Finalizar Pedido
+            </button>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
